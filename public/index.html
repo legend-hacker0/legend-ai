@@ -111,7 +111,7 @@ $('gen').onclick=async()=>{
 async function generate(my){
   actx=actx||new AudioContext();actx.resume();
   vid=null;$('dl').disabled=true;$('tip').innerHTML='';cur=-1;prev=-1;scenes=[];used.clear();
-  const topic=$('topic').value.trim()||'How black holes work';let ttsErr='',list=null,lastErr;
+  const topic=$('topic').value.trim()||'Type your topic here 👾';let ttsErr='',list=null,lastErr;
   const prompt=`Topic: "${topic}". Write an accurate, clear educational explainer in 5 scenes for a narrator. Use only well-established facts, in logical order from basics to details, ending with a short wrap-up. Each scene has: "title" (max 4 words), "narration" (exactly two short plain sentences, 25 to 35 words total, no markdown), "points" (exactly 3 short real facts or keywords, max 4 words each), "wiki" (array of 3 EXACT English Wikipedia article titles whose main photo would visually match this scene, e.g. "Data center", "Firewall (computing)", "Phishing"; pick concrete physical things, places, people or events, not abstract concepts), "query" (3 search words for the scene), "mood" (one of calm, warm, dark, fresh, energy). Return ONLY a JSON object of the form {"scenes":[...]}.`;
   for(let a=0;a<3&&!list;a++){
     try{st('Generating video...');const r=await groq(prompt,a<2);if(my!==tok)return;list=parseScenes(r,topic)}
